@@ -1,0 +1,110 @@
+{
+  "pick_place_sadl": {
+    "trainSeconds": 60.7,
+    "sizeMb": 4.63,
+    "params": 1707561,
+    "finalMetrics": {
+      "epoch": 48,
+      "totalLoss": 0.0424,
+      "fwdLoss": 0.0223,
+      "localActionLoss": 0.0004,
+      "goalActionLoss": 0.0022,
+      "regLoss": 0.2246,
+      "encoderRank": 75.77,
+      "projectorRank": 39.74,
+      "encoderSupply": 0.5476,
+      "projectorDemand": 0.55,
+      "sadlDeficit": 0.0024,
+      "collapseWarning": false
+    },
+    "eval": {
+      "successes": 10,
+      "episodes": 10,
+      "successRate": 1.0,
+      "avgLatencyMs": 3.86,
+      "avgFinalDistMm": 8.0,
+      "avgSmoothnessDeltaRad": 0.0116
+    }
+  },
+  "pick_place_vanilla": {
+    "trainSeconds": 38.6,
+    "sizeMb": 4.63,
+    "params": 1707561,
+    "finalMetrics": {
+      "epoch": 34,
+      "totalLoss": 1.3557,
+      "fwdLoss": 0.0001,
+      "localActionLoss": 0.062,
+      "goalActionLoss": 0.1885,
+      "regLoss": 0.001,
+      "encoderRank": 2.39,
+      "projectorRank": 1.57,
+      "encoderSupply": 0.0,
+      "projectorDemand": 0.55,
+      "sadlDeficit": 0.55,
+      "collapseWarning": true
+    },
+    "eval": {
+      "successes": 0,
+      "episodes": 10,
+      "successRate": 0.0,
+      "avgLatencyMs": 2.74,
+      "avgFinalDistMm": 141.0,
+      "avgSmoothnessDeltaRad": 0.0128
+    }
+  },
+  "stack_sadl": {
+    "trainSeconds": 64.6,
+    "sizeMb": 4.63,
+    "params": 1707561,
+    "finalMetrics": {
+      "epoch": 48,
+      "totalLoss": 0.0607,
+      "fwdLoss": 0.0353,
+      "localActionLoss": 0.0006,
+      "goalActionLoss": 0.0025,
+      "regLoss": 0.1965,
+      "encoderRank": 81.83,
+      "projectorRank": 40.64,
+      "encoderSupply": 0.583,
+      "projectorDemand": 0.55,
+      "sadlDeficit": 0.0,
+      "collapseWarning": false
+    },
+    "eval": {
+      "successes": 8,
+      "episodes": 10,
+      "successRate": 0.8,
+      "avgLatencyMs": 2.67,
+      "avgFinalDistMm": 27.3,
+      "avgSmoothnessDeltaRad": 0.0123
+    }
+  },
+  "push_sadl": {
+    "trainSeconds": 57.4,
+    "sizeMb": 4.63,
+    "params": 1707561,
+    "finalMetrics": {
+      "epoch": 46,
+      "totalLoss": 0.0917,
+      "fwdLoss": 0.0328,
+      "localActionLoss": 0.0017,
+      "goalActionLoss": 0.0073,
+      "regLoss": 0.2836,
+      "encoderRank": 65.42,
+      "projectorRank": 33.54,
+      "encoderSupply": 0.4592,
+      "projectorDemand": 0.55,
+      "sadlDeficit": 0.0908,
+      "collapseWarning": false
+    },
+    "eval": {
+      "successes": 10,
+      "episodes": 10,
+      "successRate": 1.0,
+      "avgLatencyMs": 3.07,
+      "avgFinalDistMm": 44.8,
+      "avgSmoothnessDeltaRad": 0.0135
+    }
+  }
+}

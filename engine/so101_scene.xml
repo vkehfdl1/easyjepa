@@ -1,0 +1,107 @@
+<mujoco model="so101_studio">
+  <compiler angle="radian" coordinate="local" inertiafromgeom="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" impratio="10" iterations="60" noslip_iterations="4"/>
+
+  <visual>
+    <global offwidth="256" offheight="256"/>
+    <headlight ambient="0.22 0.22 0.24" diffuse="0.46 0.46 0.48" specular="0.15 0.15 0.15"/>
+    <quality shadowsize="1024"/>
+  </visual>
+
+  <asset>
+    <material name="table_mat" rgba="0.13 0.13 0.15 1" specular="0.12" shininess="0.15" reflectance="0.02"/>
+    <material name="arm_ivory" rgba="0.88 0.88 0.90 1" specular="0.25" shininess="0.35"/>
+    <material name="servo_dark" rgba="0.20 0.21 0.24 1" specular="0.35" shininess="0.4"/>
+    <material name="jaw_rubber" rgba="0.16 0.17 0.20 1" specular="0.1" shininess="0.1"/>
+    <material name="red_cube_mat" rgba="0.86 0.15 0.15 1" specular="0.18" shininess="0.25"/>
+    <material name="orange_cube_mat" rgba="0.94 0.42 0.06 1" specular="0.18" shininess="0.25"/>
+    <material name="blue_base_mat" rgba="0.16 0.44 0.92 1" specular="0.18" shininess="0.25"/>
+    <material name="cyan_puck_mat" rgba="0.02 0.66 0.80 1" specular="0.2" shininess="0.3"/>
+    <material name="goal_pad_mat" rgba="0.06 0.62 0.32 1" specular="0.08" shininess="0.1"/>
+  </asset>
+
+  <worldbody>
+    <light name="key_light" pos="0.25 -0.35 0.85" dir="-0.2 0.2 -0.95" diffuse="0.85 0.85 0.85" specular="0.25 0.25 0.25" castshadow="false"/>
+    <light name="fill_light" pos="-0.35 -0.05 0.65" dir="0.35 -0.1 -0.9" diffuse="0.45 0.45 0.48" specular="0.1 0.1 0.1" castshadow="false"/>
+
+    <camera name="overhead_cam" pos="0 -0.17 0.46" xyaxes="1 0 0 0 1 0" fovy="46"/>
+
+    <geom name="table_surface" type="box" pos="0 -0.14 -0.02" size="0.36 0.26 0.02" material="table_mat" condim="4" friction="0.95 0.015 0.004" solref="0.008 1.0" solimp="0.92 0.98 0.001"/>
+    <geom name="park_floor" type="box" pos="0 1.5 -0.02" size="0.4 0.4 0.02" rgba="0.08 0.08 0.09 1" contype="1" conaffinity="1"/>
+
+    <geom name="wall_left" type="box" pos="-0.215 -0.145 0.06" size="0.006 0.14 0.08" rgba="0 0 0 0" contype="2" conaffinity="1"/>
+    <geom name="wall_right" type="box" pos="0.215 -0.145 0.06" size="0.006 0.14 0.08" rgba="0 0 0 0" contype="2" conaffinity="1"/>
+    <geom name="wall_near" type="box" pos="0 -0.025 0.06" size="0.22 0.006 0.08" rgba="0 0 0 0" contype="2" conaffinity="1"/>
+    <geom name="wall_far" type="box" pos="0 -0.275 0.06" size="0.22 0.006 0.08" rgba="0 0 0 0" contype="2" conaffinity="1"/>
+
+    <body name="goal_pad" mocap="true" pos="0.072 -0.165 0.0008">
+      <geom name="goal_pad_geom" type="cylinder" size="0.044 0.0008" material="goal_pad_mat" contype="0" conaffinity="0"/>
+      <geom name="goal_pad_ring" type="cylinder" pos="0 0 0.0003" size="0.036 0.0006" rgba="0.16 0.84 0.62 1" contype="0" conaffinity="0"/>
+    </body>
+
+    <body name="so101_base" pos="0 0 0">
+      <geom name="base_pedestal" type="cylinder" pos="0 0 0.022" size="0.038 0.022" material="servo_dark" contype="0" conaffinity="0"/>
+      <body name="shoulder_pan_link" pos="0 0 0.062">
+        <joint name="shoulder_pan" type="hinge" axis="0 0 1" range="-1.91986 1.91986" damping="1.8" armature="0.05"/>
+        <geom name="shoulder_housing" type="box" pos="0 0 -0.008" size="0.020 0.020 0.020" material="servo_dark" contype="0" conaffinity="0"/>
+        <body name="upper_arm" pos="0 0 0">
+          <joint name="shoulder_lift" type="hinge" axis="1 0 0" range="-1.74533 1.74533" damping="2.2" armature="0.06"/>
+          <geom name="upper_arm_link" type="capsule" fromto="0 0 0.012 0 0 0.106" size="0.013" material="arm_ivory" contype="0" conaffinity="0"/>
+          <body name="forearm" pos="0 0 0.1159">
+            <joint name="elbow_flex" type="hinge" axis="1 0 0" range="-1.69 1.69" damping="2.0" armature="0.05"/>
+            <geom name="elbow_servo" type="box" pos="0 0 0" size="0.017 0.017 0.018" material="servo_dark" contype="0" conaffinity="0"/>
+            <geom name="forearm_link" type="capsule" fromto="0 0 0.012 0 0 0.124" size="0.011" material="arm_ivory" contype="0" conaffinity="0"/>
+            <body name="wrist_pitch" pos="0 0 0.135">
+              <joint name="wrist_flex" type="hinge" axis="1 0 0" range="-1.65806 1.65806" damping="1.4" armature="0.04"/>
+              <geom name="wrist_servo" type="box" pos="0 0 0" size="0.015 0.015 0.015" material="servo_dark" contype="0" conaffinity="0"/>
+              <body name="wrist_roll_link" pos="0 0 0.024">
+                <joint name="wrist_roll" type="hinge" axis="0 0 1" range="-2.74385 2.84121" damping="0.8" armature="0.02"/>
+                <camera name="wrist_cam" pos="0 0.026 -0.006" xyaxes="1 0 0 0 -1 0" fovy="66"/>
+                <site name="tip_site" pos="0 0 0.068" size="0.003" rgba="0.2 0.9 0.5 0"/>
+                <geom name="palm_rail" type="box" pos="0 0 0.009" size="0.036 0.011 0.009" material="servo_dark" contype="1" conaffinity="1" condim="4" friction="0.8 0.01 0.002"/>
+                <body name="left_jaw" pos="0 0 0.048">
+                  <joint name="left_jaw_slide" type="slide" axis="-1 0 0" range="0.008 0.038" damping="1.4" armature="0.02"/>
+                  <geom name="left_jaw_geom" type="box" pos="-0.0032 0 0" size="0.0032 0.0085 0.028" material="jaw_rubber" contype="1" conaffinity="1" condim="4" friction="2.4 0.04 0.01" solref="0.005 1.0" solimp="0.96 0.995 0.0008"/>
+                </body>
+                <body name="right_jaw" pos="0 0 0.048">
+                  <joint name="right_jaw_slide" type="slide" axis="1 0 0" range="0.008 0.038" damping="1.4" armature="0.02"/>
+                  <geom name="right_jaw_geom" type="box" pos="0.0032 0 0" size="0.0032 0.0085 0.028" material="jaw_rubber" contype="1" conaffinity="1" condim="4" friction="2.4 0.04 0.01" solref="0.005 1.0" solimp="0.96 0.995 0.0008"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <body name="red_cube" pos="-0.072 -0.165 0.014">
+      <freejoint name="red_cube_joint"/>
+      <geom name="red_cube_geom" type="box" size="0.014 0.014 0.014" mass="0.032" material="red_cube_mat" condim="4" friction="1.5 0.025 0.006" solref="0.007 1.0" solimp="0.95 0.99 0.001"/>
+    </body>
+
+    <body name="orange_cube" pos="0 1.4 0.013">
+      <freejoint name="orange_cube_joint"/>
+      <geom name="orange_cube_geom" type="box" size="0.013 0.013 0.013" mass="0.028" material="orange_cube_mat" condim="4" friction="1.5 0.025 0.006" solref="0.007 1.0" solimp="0.95 0.99 0.001"/>
+    </body>
+
+    <body name="blue_base" pos="0.12 1.4 0.015">
+      <freejoint name="blue_base_joint"/>
+      <geom name="blue_base_geom" type="box" size="0.015 0.015 0.015" mass="0.11" material="blue_base_mat" condim="4" friction="1.8 0.03 0.008" solref="0.007 1.0" solimp="0.95 0.99 0.001"/>
+    </body>
+
+    <body name="cyan_puck" pos="-0.12 1.4 0.0115">
+      <freejoint name="cyan_puck_joint"/>
+      <geom name="cyan_puck_geom" type="cylinder" size="0.016 0.0115" mass="0.038" material="cyan_puck_mat" condim="3" friction="0.42 0.004 0.001" solref="0.008 1.0" solimp="0.94 0.99 0.001"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="act_pan" joint="shoulder_pan" kp="95" kv="11" ctrlrange="-1.91986 1.91986" forcerange="-35 35"/>
+    <position name="act_lift" joint="shoulder_lift" kp="120" kv="13" ctrlrange="-1.74533 1.74533" forcerange="-45 45"/>
+    <position name="act_elbow" joint="elbow_flex" kp="110" kv="12" ctrlrange="-1.69 1.69" forcerange="-40 40"/>
+    <position name="act_wrist" joint="wrist_flex" kp="80" kv="9" ctrlrange="-1.65806 1.65806" forcerange="-25 25"/>
+    <position name="act_roll" joint="wrist_roll" kp="50" kv="6" ctrlrange="-2.74385 2.84121" forcerange="-15 15"/>
+    <position name="act_left_jaw" joint="left_jaw_slide" kp="300" kv="18" ctrlrange="0.008 0.038" forcerange="-24 24"/>
+    <position name="act_right_jaw" joint="right_jaw_slide" kp="300" kv="18" ctrlrange="0.008 0.038" forcerange="-24 24"/>
+  </actuator>
+</mujoco>
